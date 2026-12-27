@@ -1,0 +1,15 @@
+services:
+  sql-to-api:
+    build: .
+    image: sql-to-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "${DATABASE_URL:-sqlite:///./demo.db}"
+      SQL_API_KEY: "${SQL_API_KEY:-change-me-in-production}"
+      SQL_API_QUERY_TIMEOUT: "${SQL_API_QUERY_TIMEOUT:-30}"
+      SQL_API_DEFAULT_LIMIT: "${SQL_API_DEFAULT_LIMIT:-100}"
+      SQL_API_MAX_LIMIT: "${SQL_API_MAX_LIMIT:-1000}"
+    volumes:
+      - ./queries:/app/queries:ro
+    restart: unless-stopped

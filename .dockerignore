@@ -1,0 +1,16 @@
+.venv/
+.git/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.env
+AGENTS.md
+docs/PRD.md
+docs/IMPLEMENTATION_PLAN.md
+docs/WEBSITE_SPEC.md
+sql-to-api-release.zip
